@@ -1,6 +1,6 @@
 # Pochita Musicbot
 
-Discord music bot for group use: discord.js 14, discord-player 6 (+ Deezer extractor), MongoDB via mongoose for playlists. CommonJS, Node.
+Discord music bot for group use: discord.js 14, discord-player 7 (voice via discord-voip; YouTube via discord-player-youtubei, Deezer via discord-player-deezer), MongoDB via mongoose for playlists. CommonJS, Node.
 
 ## Commands
 
@@ -40,4 +40,6 @@ Get the queue with `useQueue(guildId)` from discord-player. Search uses the plat
 
 ## Environment (.env)
 
-`DISCORD_TOKEN`, `DISCORD_CLIENT_ID`, `DISCORD_GUILD_ID`, `ENVIRONMENT` (`DEVELOPMENT`|`PRODUCTION`), `IS_LOGGING_ENABLED` (`TRUE`), `MONGO_DB_USERNAME`, `MONGO_DB_PASSWORD`, `MONGO_DB_HOST`. ffmpeg must be installed.
+`DISCORD_TOKEN`, `DISCORD_CLIENT_ID`, `DISCORD_GUILD_ID`, `ENVIRONMENT` (`DEVELOPMENT`|`PRODUCTION`), `IS_LOGGING_ENABLED` (`TRUE`), `MONGO_DB_USERNAME`, `MONGO_DB_PASSWORD`, `MONGO_DB_HOST`. Optional: `DP_SPOTIFY_CLIENT_ID`, `DP_SPOTIFY_CLIENT_SECRET` (Spotify search), `YOUTUBE_COOKIE`, `DEEZER_DECRYPTION_KEY` (Deezer is registered only when set). ffmpeg must be installed.
+
+Platform search engines live in `src/consts/search.js`; YouTube is forced with `ext:<extractor identifier>` because discord-player 7 has no built-in YouTube.
