@@ -29,7 +29,13 @@ Get the queue with `useQueue(guildId)` from discord-player. Search uses the plat
 - Import with the module aliases `@commands @consts @db @events @scripts @utils @classes @hooks`, not deep relative paths.
 - ESLint style: tabs, single quotes, semicolons, CRLF line endings.
 - User-facing strings belong in `src/consts/message.js`.
-- Branch from `dev`; `master` holds releases. Work items live on the Trello board "pochita-musicbot".
+
+## Workflow
+
+- Git flow: branch `feature/<kebab-name>` (fixes: `fix-<kebab-name>`) from `dev`, PR into `dev`. `master` holds releases.
+- Commit messages follow the repo style `<branch-name>: <what was done>`, e.g. `feature/save-track: error handling for db created`.
+- Branch and other names follow git flow only: no tool prefixes such as `claude/`. Mentioning agent work in commits or PRs is fine.
+- Every task gets its own card on the Trello board "pochita-musicbot". Move it TODO → IN PROGRESS → DONE as the work goes.
 
 ## Environment (.env)
 
