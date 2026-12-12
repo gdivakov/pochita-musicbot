@@ -9,10 +9,24 @@ const databaseProxyHandler = {
 			target[prop];
 		}
 
+		if (prop === 'isConfigured') {
+			return target[prop].bind(target);
+		}
+
 		const originalFunction = target[prop];
+		const isLifecycleMethod = ['connect', 'disconnect'].includes(prop);
 
 		return async function (...args) {
 			let response = null;
+
+			// No database: getters return nothing, other calls return a readable error
+			if (!isLifecycleMethod && !target.isConnected) {
+				if (String(prop).startsWith('get')) {
+					return [];
+				}
+
+				return { status: false, errorMessage: ERROR_MESSAGE.DATABASE.NOT_AVAILABLE };
+			}
 
 			try {
 				response = await originalFunction.apply(target, args);

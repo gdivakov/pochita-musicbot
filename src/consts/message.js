@@ -2,6 +2,9 @@ const ERROR_MESSAGE = {
 	COMMAND: {
 		DEFAULT_MESSAGE: 'Error while executing this command :(',
 	},
+	DATABASE: {
+		NOT_AVAILABLE: 'Playlists are unavailable: the database is not connected',
+	},
 	PLAYLIST: {
 		CREATE: {
 			UNIQUE_TITLE: 'Title must be unique'

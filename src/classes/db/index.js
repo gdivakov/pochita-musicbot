@@ -16,7 +16,16 @@ class Database {
 	DB_URI = `mongodb://${MONGO_DB_USERNAME}:${MONGO_DB_PASSWORD}@${MONGO_DB_HOST}:27017/pochita-musicbot?authSource=admin`;
 	isConnected = false;
 
+	isConfigured() {
+		return Boolean(MONGO_DB_USERNAME && MONGO_DB_PASSWORD && MONGO_DB_HOST);
+	}
+
 	async connect() {
+		if (!this.isConfigured()) {
+			console.warn('Database is not configured (MONGO_DB_* env vars are empty): playlist commands are disabled');
+			return;
+		}
+
 		try {
 			if (!this.isConnected) {
 				await mongoose.connect(this.DB_URI);

@@ -23,6 +23,12 @@ client.on('error', error => {
 	console.error('The WebSocket encountered an error:', error);
 });
 
+// Keep the bot alive when a library throws outside of a command (e.g. voice networking)
+// eslint-disable-next-line no-undef
+process.on('unhandledRejection', error => console.error('Unhandled rejection:', error));
+// eslint-disable-next-line no-undef
+process.on('uncaughtException', error => console.error('Uncaught exception:', error));
+
 Init();
 
 function Init() {

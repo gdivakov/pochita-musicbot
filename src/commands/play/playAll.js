@@ -24,6 +24,10 @@ module.exports = {
 
 		const allTracks = await db.getAllTracks();
 
+		if (!allTracks.length) {
+			return await interaction.editReply('There are no saved tracks');
+		}
+
 		// If currentTrack !== null we must skip it
 		const withSkip = queue && queue.currentTrack;
 
