@@ -1,93 +1,35 @@
 const SUPPORTED_PLATFORMS = require('@consts/platforms');
-const { prepareDescription, prepareTags } = require('@utils/formatString');
 
-// Raw fields assigning rules live here
+// Source resolving rules: map a track to a human readable platform name.
+// Extractors (discord-player v7 + community ones) normalize track fields,
+// so only the platform has to be resolved here.
 module.exports = [
-	// YouTube
 	{
-		validateSource: source => source == SUPPORTED_PLATFORMS.YOUTUBE.toLowerCase(),
-		setRawFields: ({ track: { raw: { channel, tags, description, source }, views, duration }, embed }) => {
-			embed.setDescription(prepareDescription(description));
-			embed.setAuthor({ name: channel.name, iconURL: channel.icon.url, url: channel.url });
-
-			embed.addFields(
-				{ name: 'Tags:', value: prepareTags(tags) },
-				{ name: 'Views:', value: views.toString(), inline: true },
-				{ name: 'Duration:', value: duration.toString(), inline: true },
-				{ name: 'Source:', value: source, inline: true }
-			);
-		}
+		validateSource: source => source == 'youtube',
+		platform: SUPPORTED_PLATFORMS.YOUTUBE
 	},
-	// SoundCloud
 	{
-		validateSource: source => source == SUPPORTED_PLATFORMS.SOUNDCLOUD.toLowerCase(),
-		setRawFields: ({ track: { raw: { engine: { author, genre }, description, source }, views, duration }, embed }) => {
-			embed.setDescription(prepareDescription(description));
-			embed.setAuthor({ name: author.name, iconURL: author.avatarURL, url: author.url });
-
-			if (genre) {
-				embed.addFields({ name: 'Genre:', value: genre });
-			}
-
-			embed.addFields(
-				{ name: 'Views:', value: views.toString(), inline: true },
-				{ name: 'Duration:', value: duration.toString(), inline: true },
-				{ name: 'Source:', value: source, inline: true }
-			);
-		}
+		validateSource: source => source == 'soundcloud',
+		platform: SUPPORTED_PLATFORMS.SOUNDCLOUD
 	},
-	// Spotify
 	{
-		validateSource: source => source == SUPPORTED_PLATFORMS.SPOTIFY.toLowerCase(),
-		setRawFields: ({ track: { raw: { author, description, source }, duration }, embed }) => {
-
-			embed.setDescription(prepareDescription(description));
-			embed.setAuthor({ name: author });
-
-			embed.addFields(
-				{ name: 'Duration:', value: duration.toString(), inline: true },
-				{ name: 'Source:', value: source, inline: true }
-			);
-		}
+		validateSource: source => source == 'spotify',
+		platform: SUPPORTED_PLATFORMS.SPOTIFY
 	},
-	// Deezer
 	{
-		validateSource: (source, url) => source == 'arbitrary' && url.indexOf('https://deezer.com/') == 0,
-		setRawFields: ({ track: { raw: { author }, duration }, embed }) => {
-
-			const firstAuthor = author[0];
-
-			embed.setAuthor({ name: firstAuthor.name, iconURL: firstAuthor.image, url: firstAuthor.url });
-			embed.addFields(
-				{ name: 'Duration:', value: duration.toString(), inline: true },
-				{ name: 'Source:', value: SUPPORTED_PLATFORMS.DEEZER.toLowerCase(), inline: true }
-			);
-		}
+		validateSource: source => source == 'apple_music',
+		platform: SUPPORTED_PLATFORMS.APPLE_MUSIC
 	},
-	// Reverbnation
 	{
-		validateSource: source => source == SUPPORTED_PLATFORMS.REVERBNATION.toLowerCase(),
-		setRawFields: ({ track: { raw: { duration, views, author, url}, queryType, thumbnail}, embed }) => {
-
-			embed.setAuthor({ name: author, iconURL: thumbnail, url: url });
-			embed.addFields(
-				{ name: 'Duration:', value: duration.toString(), inline: true },
-				{ name: 'Source:', value: queryType, inline: true }
-			);
-		}
+		validateSource: (source, url) => /^https:\/\/(www\.)?deezer\.com\//.test(url),
+		platform: SUPPORTED_PLATFORMS.DEEZER
 	},
-	// Apple Music
 	{
-		validateSource: source => source == SUPPORTED_PLATFORMS.APPLE_MUSIC.toLowerCase(),
-		setRawFields: ({track: {raw: {duration, url, author, source}, thumbnail}, embed}) => {
-
-			embed.setAuthor({name: author, iconURL: thumbnail, url: url});
-			embed.addFields(
-				{ name: 'Duration:', value:duration.toString(), inline: true},
-				{ name: 'Source:', value: source.toString(), inline:true}
-				
-			)
-		}
+		validateSource: (source, url) => /^https:\/\/(www\.)?reverbnation\.com\//.test(url),
+		platform: SUPPORTED_PLATFORMS.REVERBNATION
 	},
-	// Vimeo
+	{
+		validateSource: (source, url) => /^https:\/\/(www\.)?vimeo\.com\//.test(url),
+		platform: SUPPORTED_PLATFORMS.VIMEO
+	},
 ];

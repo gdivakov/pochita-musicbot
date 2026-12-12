@@ -1,18 +1,18 @@
 const { SlashCommandBuilder } = require('@discordjs/builders');
-const { getVoiceConnection } = require('@discordjs/voice')
+const { useQueue } = require('discord-player');
+
 module.exports = {
 	data: new SlashCommandBuilder()
 		.setName('quit')
 		.setDescription('Bot will exit from voice channel'),
-	async execute({client, interaction }) {
-        const channel = interaction.member.voice.channel;
-        const connection = getVoiceConnection(channel.guild.id);
+	async execute({ interaction }) {
+		const queue = useQueue(interaction.guild.id);
 
-        if (!connection) {
-			return await interaction.reply('You aren`n in voice channel');
+		if (!queue || !queue.connection) {
+			return await interaction.reply('Bot isn`t in the voice channel');
 		}
-        
-        client.player.voiceUtils.disconnect(connection);
+
+		queue.delete();
 		await interaction.reply('Bot disconnected from voice channel');
 	}
 };

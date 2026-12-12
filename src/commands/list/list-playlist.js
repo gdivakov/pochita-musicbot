@@ -1,5 +1,4 @@
 const { SlashCommandBuilder } = require('@discordjs/builders');
-const { joinVoiceChannel } = require('@discordjs/voice');
 const useDatabase = require('@hooks/useDatabase');
 module.exports = {
     data: new SlashCommandBuilder()
