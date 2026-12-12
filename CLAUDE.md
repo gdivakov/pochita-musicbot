@@ -40,4 +40,6 @@ Get the queue with `useQueue(guildId)` from discord-player. Search uses the plat
 
 ## Environment (.env)
 
-`DISCORD_TOKEN`, `DISCORD_CLIENT_ID`, `DISCORD_GUILD_ID`, `ENVIRONMENT` (`DEVELOPMENT`|`PRODUCTION`), `IS_LOGGING_ENABLED` (`TRUE`), `MONGO_DB_USERNAME`, `MONGO_DB_PASSWORD`, `MONGO_DB_HOST`. ffmpeg must be installed.
+`DISCORD_TOKEN`, `DISCORD_CLIENT_ID`, `DISCORD_GUILD_ID`, `ENVIRONMENT` (`DEVELOPMENT`|`PRODUCTION`), `IS_LOGGING_ENABLED` (`TRUE`), `MONGO_DB_USERNAME`, `MONGO_DB_PASSWORD`, `MONGO_DB_HOST`. ffmpeg must be installed. Template: `.env.example`.
+
+Hosting (self-hosted server, MongoDB, deploy) is documented in the maintainer's private notes, not in this repo. Ask for them; never copy server details here.
