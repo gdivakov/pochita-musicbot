@@ -20,6 +20,15 @@ Discord musicbot for Gigachads
 - Apple Music
 - Deezer
 
+## Tests
+
+Use Node.js 24 or 26 and install dependencies with `npm ci`.
+
+- Run `npm test` for the offline suite.
+- Run `npm run test:coverage` for line, branch and function coverage of loaded files under `src`.
+
+The tests use real command modules, Discord builders and Mongoose schemas. They mock Discord login and REST calls, playback, extractor registration and database I/O. No credentials, voice channel or MongoDB server are required. Verify live streaming separately on the development server.
+
 # Roadmap
 ### #Release 1.0.0
 - Fully implemented CLI of the bot
