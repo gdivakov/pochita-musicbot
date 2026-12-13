@@ -1,3 +1,4 @@
+const resolveQuery = require('@utils/resolveQuery');
 const { SlashCommandBuilder } = require('@discordjs/builders');
 const { establishVCConnection } = require('@utils/voice');
 const { prepareSongTitle } = require('@utils/formatString');
@@ -22,16 +23,18 @@ module.exports = {
 		await interaction.deferReply();
 
 		const options = { nodeOptions: { leaveOnEnd: false, metadata: interaction } };
-		const trackQuery = interaction.options.getString('query');
+		const { query: trackQuery, searchEngine } = resolveQuery(interaction.options.getString('query'));
 		const channel = interaction.member.voice.channel;
 
-		const { track, queue } = await client.player.play(channel, trackQuery, options);
+		const { track, queue, searchResult } = await client.player.play(channel, trackQuery, { ...options, searchEngine });
 
+		// With an idle queue the first playlist track has already started.
+		const count = searchResult.playlist ? searchResult.tracks.length : 1;
 		useMoveToStart({
-			from: queue.tracks.data.length - 1,
-			num: 1,
+			from: queue.tracks.data.length - count,
+			num: count,
 			guildId: interaction.guild.id,
-			withSkip:false
+			withSkip: false
 		});
 
 		await interaction.followUp(`${prepareSongTitle(track)} added as a new song`);

@@ -1,11 +1,10 @@
+const resolveQuery = require('@utils/resolveQuery');
 const { SlashCommandBuilder } = require('@discordjs/builders');
 const { establishVCConnection } = require('@utils/voice');
-const { SEARCH_TYPES } = require('@consts/search');
 const usePlatform = require('@hooks/usePlatform');
 const useUnloop = require('@hooks/useUnloop');
 const useMoveToStart = require('@hooks/useMoveToStart');
 const useResume = require('@hooks/useResume');
-const { QueryType } = require('discord-player');
 
 module.exports = {
 	data: new SlashCommandBuilder()
@@ -26,14 +25,11 @@ module.exports = {
 		}
 
 		const options = { nodeOptions: { leaveOnEnd: false, metadata: interaction } };
-		const trackQuery = interaction.options.getString('query');
+		const { query: trackQuery, searchEngine } = resolveQuery(interaction.options.getString('query'), getCurrentPlatform());
 		const channel = interaction.member.voice.channel;
 
 		await interaction.deferReply();
 		useUnloop(interaction.guild.id);
-
-		const isDirectURL = trackQuery.indexOf('https://') === 0;
-		const searchEngine = isDirectURL ? QueryType.AUTO : getCurrentPlatform();
 
 		const searchResult = await client.player.search(trackQuery, { requestedBy: interaction.user, searchEngine });
 
@@ -49,11 +45,12 @@ module.exports = {
 		//Unpause if pauseMode is true
 		useResume(interaction.guild.id);
 
-		// Move all received tracks to start of the queue
+		// With an idle queue the first playlist track has already started.
+		const count = searchResult.playlist ? searchResult.tracks.length : 1;
 		useMoveToStart({
-			from: queue.tracks.data.length - 1,
-			num: 1,
-			guildId: interaction.guild.id,
+			from: queue.tracks.data.length - count,
+			num: count,
+			guildId: interaction.guild.id
 		});
 	}
 };
