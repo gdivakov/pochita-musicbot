@@ -8,7 +8,9 @@
     "start": "node src/index",
     "start watching": "nodemon",
     "reload-commands": "node src/scripts/reload-commands",
-    "db-test": "node src/scripts/dbconnect"
+    "db-test": "node src/scripts/dbconnect",
+    "test": "node --test",
+    "test:coverage": "node --test --experimental-test-coverage \"--test-coverage-include=src/**/*.js\""
   },
   "author": "gdivakov",
   "license": "ISC",

@@ -9,8 +9,10 @@ Discord music bot for group use: discord.js 14, discord-player 7 (voice via disc
 - `npm run reload-commands`: push slash commands to Discord (global in PRODUCTION, dev guild otherwise)
 - `npm run db-test`: check the MongoDB connection
 - `npm run lint:fix`: eslint autofix
+- `npm test`: run the offline Node.js test suite
+- `npm run test:coverage`: report coverage for loaded files under `src`
 
-There are no tests. Check changes by running the bot on the dev guild.
+Use the dev guild to verify live voice playback and external services after running the automated tests.
 
 ## Architecture
 
@@ -37,6 +39,7 @@ Get the queue with `useQueue(guildId)` from discord-player. Search uses the plat
 - Branch and other names follow git flow only: no tool prefixes such as `claude/`. Mentioning agent work in commits or PRs is fine.
 - The repo is public. Never commit secrets or anything exploitable: tokens, keys, passwords, connection strings, private hosts or IPs, cookies, server or guild IDs. This covers code, docs, commit messages, PRs and Trello cards. Name env vars only and keep the values in the git-ignored `.env`.
 - Every task gets its own card on the Trello board "pochita-musicbot". Move it TODO → IN PROGRESS → DONE as the work goes.
+- When creating a Trello card, assign it to the person who requested the task. For tasks you create on the user's behalf, use the currently connected Trello account unless the user specifies another assignee. Verify the assignment and preserve existing members.
 
 ## Environment (.env)
 
