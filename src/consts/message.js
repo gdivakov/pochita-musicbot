@@ -16,7 +16,28 @@ const ERROR_MESSAGE = {
 	}
 };
 
+const HELP_MESSAGE = {
+	DESCRIPTION: 'Show available commands and examples',
+	TITLE: 'Pochita Musicbot',
+	INTRO: 'Join a voice channel to play music. Use a song title or a link to search.',
+	GROUPS: {
+		'Playback': ['play', 'pause', 'resume', 'next', 'prev', 'loop', 'unloop'],
+		'Queue': ['add', 'add-next', 'list', 'clear'],
+		'Playlists': ['create-playlist', 'save', 'list-playlist', 'play-playlist', 'play-all', 'delete', 'delete-playlist'],
+		'Search': ['set-platform', 'list-platforms'],
+		'Bot': ['join', 'quit', 'ping', 'help']
+	},
+	OTHER: 'Other commands',
+	EXAMPLES: 'Examples',
+	USAGE: [
+		'/play query:Daft Punk One More Time',
+		'/add-next query:Around the World',
+		'/create-playlist title:Favorites',
+		'/save playlist:Favorites'
+	]
+};
+
 module.exports = {
 	ERROR_MESSAGE,
-
+	HELP_MESSAGE
 };
