@@ -1,3 +1,4 @@
+const resolveQuery = require('@utils/resolveQuery');
 const { SlashCommandBuilder } = require('@discordjs/builders');
 const { establishVCConnection } = require('@utils/voice');
 const { prepareSongTitle } = require('@utils/formatString');
@@ -21,10 +22,10 @@ module.exports = {
 		await interaction.deferReply();
 
 		const options = { nodeOptions: { leaveOnEnd: false, metadata: interaction } };
-		const trackQuery = interaction.options.getString('query');
+		const { query: trackQuery, searchEngine } = resolveQuery(interaction.options.getString('query'));
 		const channel = interaction.member.voice.channel;
 
-		const { track, queue } = await client.player.play(channel, trackQuery, options);
+		const { track } = await client.player.play(channel, trackQuery, { ...options, searchEngine });
 
 		await interaction.followUp(`${prepareSongTitle(track)} added to the queue`);
 	},
